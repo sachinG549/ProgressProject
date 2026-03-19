@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 Days of Progress — Daily Life Tracker</title>
+  <meta name="description" content="Track your daily progress for 365 days. Log accomplishments, learning, mood, exercise, gratitude and more for a healthier, happier life." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <header id="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <p class="hero-badge">🚀 365-Day Challenge</p>
+      <h1>Track <span class="gradient-text">Every Single Day</span></h1>
+      <p class="hero-sub">Your personal dashboard to log accomplishments, learning, mood, health &amp; happiness — for the next 365 days.</p>
+
+      <div class="stats-bar" id="statsBar">
+        <div class="stat-card glass">
+          <span class="stat-num" id="statDay">1</span>
+          <span class="stat-label">Today's Day</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-num" id="statCompleted">0</span>
+          <span class="stat-label">Days Logged</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-num" id="statStreak">0</span>
+          <span class="stat-label">Current Streak 🔥</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-num" id="statLaughs">0</span>
+          <span class="stat-label">Days Laughed 😂</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ FILTER / SEARCH ============ -->
+  <section class="controls container" id="controls">
+    <div class="controls-inner glass">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search days…" />
+      </div>
+      <div class="filter-btns">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="logged">Logged</button>
+        <button class="filter-btn" data-filter="missed">Missed</button>
+        <button class="filter-btn" data-filter="today">Today</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDAR GRID ============ -->
+  <section class="calendar-section container">
+    <div class="month-nav">
+      <button id="prevMonth" class="month-arrow" aria-label="Previous month">‹</button>
+      <h2 id="monthTitle" class="month-title"></h2>
+      <button id="nextMonth" class="month-arrow" aria-label="Next month">›</button>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </section>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal glass" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h2 class="modal-title" id="modalTitle">Day 1</h2>
+      <p class="modal-date" id="modalDate"></p>
+
+      <form id="progressForm" autocomplete="off">
+        <!-- What I Did -->
+        <div class="form-group">
+          <label for="fieldDid">📋 What I Did</label>
+          <textarea id="fieldDid" rows="3" placeholder="Main accomplishments today…"></textarea>
+        </div>
+
+        <!-- What I Learned -->
+        <div class="form-group">
+          <label for="fieldLearned">📚 What I Learned</label>
+          <textarea id="fieldLearned" rows="3" placeholder="Lessons & new knowledge…"></textarea>
+        </div>
+
+        <!-- Gratitude -->
+        <div class="form-group">
+          <label for="fieldGratitude">🙏 Gratitude</label>
+          <textarea id="fieldGratitude" rows="2" placeholder="One thing I'm grateful for…"></textarea>
+        </div>
+
+        <!-- Sleep Quality -->
+        <div class="form-group">
+          <label>😴 Sleep Quality</label>
+          <div class="star-rating" id="sleepStars">
+            <button type="button" class="star" data-value="1">★</button>
+            <button type="button" class="star" data-value="2">★</button>
+            <button type="button" class="star" data-value="3">★</button>
+            <button type="button" class="star" data-value="4">★</button>
+            <button type="button" class="star" data-value="5">★</button>
+          </div>
+        </div>
+
+        <!-- Mood -->
+        <div class="form-group">
+          <label>🎯 Mood</label>
+          <div class="mood-picker" id="moodPicker">
+            <button type="button" class="mood-btn" data-mood="😊">😊</button>
+            <button type="button" class="mood-btn" data-mood="🤩">🤩</button>
+            <button type="button" class="mood-btn" data-mood="😐">😐</button>
+            <button type="button" class="mood-btn" data-mood="😔">😔</button>
+            <button type="button" class="mood-btn" data-mood="😡">😡</button>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="toggles-grid">
+          <label class="toggle-card glass" id="toggleLaugh">
+            <input type="checkbox" id="fieldLaugh" />
+            <span class="toggle-icon">😂</span>
+            <span class="toggle-label">Laughed</span>
+          </label>
+          <label class="toggle-card glass" id="toggleExercise">
+            <input type="checkbox" id="fieldExercise" />
+            <span class="toggle-icon">🏋️</span>
+            <span class="toggle-label">Exercise</span>
+          </label>
+          <label class="toggle-card glass" id="toggleMindful">
+            <input type="checkbox" id="fieldMindful" />
+            <span class="toggle-icon">🧘</span>
+            <span class="toggle-label">Mindful</span>
+          </label>
+          <label class="toggle-card glass" id="toggleWater">
+            <input type="checkbox" id="fieldWater" />
+            <span class="toggle-icon">💧</span>
+            <span class="toggle-label">Hydration</span>
+          </label>
+          <label class="toggle-card glass" id="toggleDetox">
+            <input type="checkbox" id="fieldDetox" />
+            <span class="toggle-icon">📵</span>
+            <span class="toggle-label">Screen Detox</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-save" id="btnSave">💾 Save Progress</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>Built with ❤️ by <strong>Sachin</strong> · 365 Days of Progress</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
